@@ -24,3 +24,4 @@ To train and test the model, simply run:
 ```python
 python MNO.py
 ```
+This will execute both the training and testing procedures for the Multiscale Neural Operator.
