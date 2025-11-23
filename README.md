@@ -1,6 +1,27 @@
-This is a complete code implementation of the paper "MNO: Multiscale Neural Operator for Computational Fluid Dynamics with 3D Point Cloud Data" \
-The Ahmed_body,Parachute and ShapeNetCar dataset can be downloaded by https://drive.google.com/drive/folders/1ZoIMvzgvTIhuwO1j-2NKs8PVhXGExylH?usp=sharing \
-The DrivAerNet++ can be downloaded by  https://github.com/Mohamedelrefaie/DrivAerNet \
-The code environment is mainly based on torch=2.4.1+cu121 and Python 3.9.0 \
+# MNO: Multiscale Neural Operator for Computational Fluid Dynamics with 3D Point Cloud Data
 
-just run python MNO.py for training and testing
+This repository contains the complete code implementation for the paper **"MNO: Multiscale Neural Operator for Computational Fluid Dynamics with 3D Point Cloud Data"**.
+
+## 📊 Datasets
+
+The following datasets are used in this project:
+
+- **Ahmed_body, Parachute, and ShapeNetCar datasets**:  
+  Download from [Google Drive](https://drive.google.com/drive/folders/1ZoIMvzgvTIhuwO1j-2NKs8PVhXGExylH?usp=sharing)
+
+- **DrivAerNet++ dataset**:  
+  Download from the [official repository](https://github.com/Mohamedelrefaie/DrivAerNet)
+
+## ⚙️ Environment Setup
+
+The code is mainly based on:
+- `torch=2.4.1+cu121`
+- `Python 3.9.0`
+
+## 🚀 Quick Start
+
+To train and test the model, simply run:
+bash
+python MNO.py
+
+This will execute both the training and testing procedures for the Multiscale Neural Operator.
