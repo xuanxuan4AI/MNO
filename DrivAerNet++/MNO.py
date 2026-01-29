@@ -111,18 +111,17 @@ class MicroAttention(torch.nn.Module):
         self.n_layer=n_layer
         self.act=nn.GELU()
     
-        self.mlp = MLP(n_dim, n_dim, 1, self.n_layer, self.act)
-        self.softmax=nn.Softmax()
+        self.mlp = MLP(n_dim, n_dim, n_dim, self.n_layer, self.act)
+        self.sigmoid=nn.Sigmoid()
 
     def forward(self,x):
         #x=(B,N,dim)
         x_in=x
         x = self.mlp(x)#(B,N,dim)->(B,N,1)
-        score = self.softmax(x.permute(0,2,1)).permute(0,2,1)#(B,1,N)->#(B,N,1)
+        score = self.sigmoid(x)#(B,1,N)->#(B,N,1)
         x = x_in*score+x_in
 
         return x
-
 ACTIVATION = {"Sigmoid": torch.nn.Sigmoid(),
               "Tanh": torch.nn.Tanh(),
               "ReLU": torch.nn.ReLU(),
@@ -534,7 +533,7 @@ result_path =f'results/{model_name}/'
 if not os.path.exists(result_path+'model_save'):
     os.makedirs(result_path+'model_save')
 
-root_path='../../'
+root_path='./'
 set_mean=torch.load(root_path+'L2.2-AI4PDE_Dataset/Pressure_train_200samples_mean.pt')
 set_std=torch.load(root_path+'L2.2-AI4PDE_Dataset/Pressure_train_200samples_std.pt')
 trainset=dataset(data_name="Pressure",data_mode="train_200samples")
