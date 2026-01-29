@@ -117,14 +117,14 @@ class MicroAttention(torch.nn.Module):
         self.n_layer=n_layer
         self.act=nn.GELU()
     
-        self.mlp = MLP(n_dim, n_dim, 1, self.n_layer, self.act)
-        self.softmax=nn.Softmax()
+        self.mlp = MLP(n_dim, n_dim, n_dim, self.n_layer, self.act)
+        self.sigmoid=nn.Sigmoid()
 
     def forward(self,x):
         #x=(B,N,dim)
         x_in=x
         x = self.mlp(x)#(B,N,dim)->(B,N,1)
-        score = self.softmax(x.permute(0,2,1)).permute(0,2,1)#(B,1,N)->#(B,N,1)
+        score = self.sigmoid(x)#(B,1,N)->#(B,N,1)
         x = x_in*score+x_in
 
         return x
