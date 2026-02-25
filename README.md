@@ -1,4 +1,4 @@
-# MNO: Multiscale Neural Operator for Computational Fluid Dynamics with 3D Point Cloud Data
+# MNO: Multiscale Neural Operator for 3D Computational Fluid Dynamics
 
 This repository contains the complete code implementation for the paper **"MNO: Multiscale Neural Operator for Computational Fluid Dynamics"**.
 [paper](https://openreview.net/forum?id=oIFlxgfhOR)
