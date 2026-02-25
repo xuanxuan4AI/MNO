@@ -1,7 +1,7 @@
 
 ## 🚀 Quick Start
 To preprocess the dataset:
-Please modify “data_cath” and “mode” according to your local path
+Please modify “data_path” and “mode” according to your local path
 ```python
 python dataset_preprocess.py
 ```
