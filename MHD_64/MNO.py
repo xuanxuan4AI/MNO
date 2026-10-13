@@ -510,11 +510,11 @@ def MyTrain(train_loader,test_loader,batch_size,criterion,optimizer
         
     print('Training Finished.')
 
-os.environ['CUDA_VISIBLE_DEVICES']='0,1'
-batch_size=2
+os.environ['CUDA_VISIBLE_DEVICES']='0,1,2,3'
+batch_size=4
 t_in=4
 t_out=1
-epochs=200
+epochs=500
 load_weight=False
 epoch_start=0
 model_name='MNO'
