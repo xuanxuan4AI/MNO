@@ -564,7 +564,7 @@ test_loader = DataLoader(dataset=testset, batch_size=1, num_workers=1,shuffle=Fa
 
 print(len(trainset),len(testset))
 
-model = MNO(n_block=4, n_mode=256, n_dim=128, n_nbr=16, x_dim=12, y_dim=1,
+model = MNO(n_block=4, n_mode=32, n_dim=128, n_nbr=16, x_dim=12, y_dim=1,
             n_head=8, n_layer=2, act="GELU")
 model= nn.DataParallel(model).cuda()
 criterion=RelLpLoss(p=2)
