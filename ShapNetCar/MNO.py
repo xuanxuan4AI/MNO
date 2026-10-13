@@ -456,7 +456,7 @@ def test(device, model, test_loader):
 
 device = None
 os.environ['CUDA_VISIBLE_DEVICES']='0,1,2,3'
-batch_size=2
+batch_size=4
 epochs=500
 model_name='MNO'
 result_path =f'results/{model_name}/'
@@ -470,7 +470,7 @@ testset=dataset(data_name="Shape-Net Car",data_mode="test")
 train_loader = DataLoader(dataset=trainset, batch_size=batch_size, num_workers=batch_size,shuffle=True, drop_last=False)
 test_loader = DataLoader(dataset=testset, batch_size=batch_size, num_workers=batch_size,shuffle=False, drop_last=False)
 
-model = MNO(n_block=4, n_mode=256, n_dim=128, n_nbr=16, x_dim=7, y_dim=4,
+model = MNO(n_block=4, n_mode=32, n_dim=128, n_nbr=16, x_dim=7, y_dim=4,
             n_head=8, n_layer=2, act="GELU")
 model= nn.DataParallel(model).cuda()
 criterion_func=RelLpLoss(p=2)
