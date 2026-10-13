@@ -543,7 +543,7 @@ print('set_std:',set_std.shape,set_std)
 train_loader = DataLoader(dataset=trainset, batch_size=batch_size, num_workers=min(batch_size,4),shuffle=True)
 test_loader = DataLoader(dataset=testset, batch_size=batch_size, num_workers=min(batch_size,4),shuffle=False)
 
-model = MNO(n_block=4, n_mode=256, n_dim=128, n_nbr=8, x_dim=6, y_dim=1,
+model = MNO(n_block=4, n_mode=32, n_dim=128, n_nbr=8, x_dim=6, y_dim=1,
             n_head=8, n_layer=2, act="GELU")
 model= nn.DataParallel(model).cuda()
 criterion=RelLpLoss(p=2)
